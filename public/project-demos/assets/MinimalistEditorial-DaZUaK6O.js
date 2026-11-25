@@ -1,4 +1,4 @@
-import{n as e,r as t,t as n}from"./index-DxwTJoEH.js";import{t as r}from"./arrow-right-DGc0NrX5.js";var i=t(e(),1),a=n(),o=`https://designerstephen.github.io/public-assets/videos/serene-art-hero.mp4`,s=[`Collections`,`Artists`,`Journal`,`Contact`],c=`
+import{n as e,r as t,t as n}from"./index-Dflpk8rF.js";import{t as r}from"./arrow-right-Dv71HGSW.js";var i=t(e(),1),a=n(),o=`https://designerstephen.github.io/public-assets/videos/serene-art-hero.mp4`,s=[`Collections`,`Artists`,`Journal`,`Contact`],c=`
 .mec-root {
   --mec-ink: #0f172a;
   --mec-muted: hsl(215 25% 32%);

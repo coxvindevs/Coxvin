@@ -13,6 +13,8 @@
 
 .editorial { display: contents; }
 
+.companyDescription { margin-top: 24px; }
+
 .heading {
   grid-column: 2;
   grid-row: 1;
@@ -126,7 +128,7 @@
   .heading { grid-column: 1; grid-row: 2; }
   .stats { grid-row: 1; min-height: 360px; }
   .identity { grid-column: 1; margin-top: 0; }
-  .cardContent { padding: 24px 24px 76px; }
+  .cardContent { padding: 24px 24px 64px; }
   .number { font-size: 48px; }
   .copy { font-size: 15px; }
 }

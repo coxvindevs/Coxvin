@@ -1,7 +1,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const source = resolve(process.argv[2] ?? '/home/junaid-khan/Documents/design-previews');
+const source = resolve(process.argv[2] ?? process.env.PROJECT_PREVIEWS_SOURCE ?? '/home/junaid-khan/Documents/design-previews');
 const destination = resolve(dirname(fileURLToPath(import.meta.url)), '../public/project-demos');
 const { build } = await import(pathToFileURL(resolve(source, 'node_modules/vite/dist/node/index.js')).href);
 const pages = [

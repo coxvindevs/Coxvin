@@ -25,7 +25,7 @@
 .entry:nth-child(even) .stem { top:50%; transform-origin:top; }
 .dot { position:absolute; width:8px; height:8px; border-radius:50%; left:-3px; top:10px; background:#e8e8e3; }
 .entry:nth-child(even) .dot { top:auto; bottom:10px; }
-@media(max-width:767px),(prefers-reduced-motion:reduce) {
+@media(max-width:767px),(pointer:coarse),(prefers-reduced-motion:reduce) {
   .viewport { height:auto; min-height:0; padding:72px 24px; overflow:visible; }
   .header { padding:0; margin-bottom:32px; font-size:9px; }
   .track { display:block; width:100%; padding:0; }

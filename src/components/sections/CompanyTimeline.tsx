@@ -29,7 +29,7 @@ export default function CompanyTimeline() {
     const track = trackRef.current;
     if (!section || !viewport || !track) return;
     const media = gsap.matchMedia();
-    media.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    media.add('(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
       const timeline = gsap.timeline({
         defaults: { ease: 'none' },
@@ -47,6 +47,16 @@ export default function CompanyTimeline() {
     return () => media.revert();
   }, { scope: sectionRef });
   return <section id="gap" ref={sectionRef} className={styles.section} aria-labelledby="company-heading">
+    <noscript><style>{`
+      .${styles.viewport}{height:auto;overflow:visible}
+      .${styles.track}{width:100%;display:block;padding:24px}
+      .${styles.intro}{width:100%;max-width:720px}
+      .${styles.timeline}{width:100%;height:auto;margin-top:40px}
+      .${styles.entries}{display:block}
+      .${styles.entry}{padding:20px 0}
+      .${styles.copy},.${styles.entry}:nth-child(even) .${styles.copy}{position:relative;inset:auto}
+      .${styles.rail},.${styles.stem},.${styles.dot}{display:none}
+    `}</style></noscript>
     <div ref={viewportRef} className={styles.viewport}>
       <header className={styles.header}><span>THE PEOPLE BEHIND COXVIN</span><span>PAKISTAN / WORLDWIDE</span></header>
       <div ref={trackRef} className={styles.track}>

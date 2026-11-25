@@ -11,6 +11,7 @@
 .projectArrow svg:last-child { transform: translate(-16px,16px); }
 .projectCta:hover .projectArrow svg:first-child { transform: translate(16px,-16px); }
 .projectCta:hover .projectArrow svg:last-child { transform: translate(0,0); }
+.projectCta { min-height:44px; }
 @media (prefers-reduced-motion: reduce) {
   .projectCta, .projectArrow svg { transition: none; }
 }
@@ -155,13 +156,16 @@
   .position { top: 68px; }
   .glass { height: 46px; }
   .links { gap: 14px; padding: 0 16px; }
-  .link { font-size: 10px; letter-spacing: 0; }
+  .link { font-size: 11px; letter-spacing: 0; }
   .header[data-nav-compact='true'] .links { gap:12px; padding-inline:14px; }
 }
 
 @media (max-width: 359px) {
   .links { gap: 10px; padding: 0 12px; }
-  .link { font-size: 9px; }
+  .link { font-size: 10px; }
+}
+@media (min-width:700px) and (max-width:959px) and (max-height:500px) {
+  .position { top:18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -223,10 +224,12 @@ export default function GapSection() {
 
           {/* 5 Cycling Images */}
           {GAP_IMAGES.map((src, idx) => (
-            <img
+            <Image
               key={src}
               src={src}
               alt={`Coxvin work ${idx + 1}`}
+              fill
+              sizes="256px"
               className="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
               style={{
                 opacity: activeImageIndex === idx ? 1 : 0,

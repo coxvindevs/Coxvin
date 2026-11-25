@@ -25,8 +25,14 @@ export function PortalFieldCollection({ className = '', portalCenterX = 0.5, sou
     const interactionHost = host.closest('section') ?? host;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      host.dataset.context = 'unavailable';
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, fine.matches ? 1.5 : 1));
     renderer.setClearColor(0x080807, 0);
     renderer.domElement.style.cssText = 'width:100%;height:100%;display:block';
     host.appendChild(renderer.domElement);
@@ -96,7 +102,7 @@ export function PortalFieldCollection({ className = '', portalCenterX = 0.5, sou
     const resize = () => {
       const { width, height } = host.getBoundingClientRect();
       if (!width || !height) return;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, fine.matches ? 1.5 : 1));
       renderer.setSize(width, height, false);
       // gl_FragCoord is in backing pixels, including at high DPR.
       renderer.getDrawingBufferSize(uniforms.u_resolution.value);

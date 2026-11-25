@@ -154,6 +154,7 @@ export default function HalftoneCanvas({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let animationFrameId: number | null = null;
     let time = 0;
@@ -162,10 +163,10 @@ export default function HalftoneCanvas({
     let isIntersecting = false;
 
     // Reveal Proxy Object animated via custom cubic-bezier (0.31, 0.75, 0.22, 1) over 3s
-    const S = { reveal: 0 };
+    const S = { reveal: reducedMotion.matches ? 1 : 0 };
     const revealTween = gsap.to(S, {
       reveal: 1,
-      duration: 3,
+      duration: reducedMotion.matches ? 0 : 3,
       ease: 'reveal-bezier',
     });
 
@@ -251,12 +252,22 @@ export default function HalftoneCanvas({
     displayScene.add(displayMesh);
 
     // WebGL Renderer: powerPreference: "default", setPixelRatio: 1
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: false,
-      powerPreference: 'default',
-      preserveDrawingBuffer: false,
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: false,
+        powerPreference: 'default',
+        preserveDrawingBuffer: false,
+      });
+    } catch {
+      revealTween.kill();
+      geometry.dispose();
+      fieldMaterial.dispose();
+      halftoneMaterial.dispose();
+      renderTarget.dispose();
+      return;
+    }
 
     renderer.setPixelRatio(1);
     renderer.setSize(initial.w, initial.h, false);
@@ -279,6 +290,7 @@ export default function HalftoneCanvas({
       halftoneUniforms.uResolution.value.set(dim.w, dim.h);
       halftoneUniforms.uPixelSize.value = pixelSize;
       halftoneUniforms.uFieldRes.value.set(dim.rtWidth, dim.rtHeight);
+      if (isIntersecting && !animationFrameId) animationFrameId = requestAnimationFrame(render);
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -294,8 +306,10 @@ export default function HalftoneCanvas({
         return;
       }
 
-      time += timeSpeed;
-      waveTime += waveTimeSpeed;
+      if (!reducedMotion.matches) {
+        time += timeSpeed;
+        waveTime += waveTimeSpeed;
+      }
 
       fieldUniforms.uTime.value = time;
       fieldUniforms.uReveal.value = S.reveal;
@@ -311,7 +325,7 @@ export default function HalftoneCanvas({
       renderer.setRenderTarget(null);
       renderer.render(displayScene, camera);
 
-      animationFrameId = requestAnimationFrame(render);
+      animationFrameId = reducedMotion.matches ? null : requestAnimationFrame(render);
     };
 
     // IntersectionObserver wrapping render loop
@@ -335,6 +349,11 @@ export default function HalftoneCanvas({
       }
     };
     document.addEventListener('visibilitychange', resumeOnVisibility);
+    const onMotionChange = () => {
+      if (reducedMotion.matches) revealTween.progress(1);
+      resumeOnVisibility();
+    };
+    reducedMotion.addEventListener('change', onMotionChange);
 
     // Cleanup
     return () => {
@@ -349,6 +368,7 @@ export default function HalftoneCanvas({
 
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', resumeOnVisibility);
+      reducedMotion.removeEventListener('change', onMotionChange);
       resizeObserver.disconnect();
       window.removeEventListener('resize', handleResize);
 

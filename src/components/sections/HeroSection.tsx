@@ -1,15 +1,17 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import { CustomEase } from 'gsap/CustomEase';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import HalftoneCanvas from '@/components/canvas/HalftoneCanvas';
-import { PortalFieldCollection } from '@/components/canvas/portal-field/PortalFieldCollection';
 import styles from './HeroSection.module.css';
 import { useSiteRevealed } from '@/components/layout/SiteLoader';
+
+const HalftoneCanvas = dynamic(() => import('@/components/canvas/HalftoneCanvas'));
+const PortalFieldCollection = dynamic(() => import('@/components/canvas/portal-field/PortalFieldCollection').then(module => module.PortalFieldCollection));
 
 gsap.registerPlugin(CustomEase, useGSAP, ScrollTrigger);
 
@@ -22,10 +24,19 @@ try {
 export default function HeroSection() {
   const containerRef = useRef<HTMLElement>(null);
   const revealed = useSiteRevealed();
+  const [enhanced, setEnhanced] = useState(false);
+  useEffect(() => {
+    if (typeof window.requestIdleCallback === 'function') {
+      const id = window.requestIdleCallback(() => setEnhanced(true), { timeout: 1000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setEnhanced(true), 150);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useGSAP(
     () => {
-      if (!revealed) return;
+      if (!revealed || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const tl = gsap.timeline({ delay: 0.1 });
 
       // 1. Small hero CX mark entrance
@@ -89,10 +100,10 @@ export default function HeroSection() {
       className={`relative w-full overflow-hidden bg-background select-none ${styles.hero}`}
     >
       {/* Authored Portal Field replaces the former atmospheric image. */}
-      <PortalFieldCollection className="absolute inset-0 z-0 overflow-hidden pointer-events-none" />
+      {enhanced && <PortalFieldCollection className="absolute inset-0 z-0 overflow-hidden pointer-events-none" />}
 
       {/* 2. WebGL Halftone Canvas (existing shaders unchanged) */}
-      <HalftoneCanvas
+      {enhanced && <HalftoneCanvas
         className="absolute inset-0 z-[1] opacity-[0.35] mix-blend-soft-light pointer-events-none"
         amplitude={1.53}
         timeSpeed={0.0065}
@@ -107,7 +118,7 @@ export default function HeroSection() {
         waveAmplitude={0.29}
         waveFrequency={3.9}
         waveTimeSpeed={0.0}
-      />
+      />}
 
       {/* 3. Bottom Dark Gradient Fade */}
       <div
@@ -134,9 +145,10 @@ export default function HeroSection() {
         >
           <Image
             src="/images/cx-mark-light.png"
-            alt="CX"
+            alt="Coxvin"
             width={940}
             height={466}
+            sizes="65px"
             priority
             className="hero-cx-mark w-full h-full object-contain"
           />
@@ -152,13 +164,13 @@ export default function HeroSection() {
         >
           <h1 className={`font-sans font-medium text-[17.5px] leading-[19.25px] text-center text-foreground w-full tracking-normal ${styles.copy}`}>
             <span className="block overflow-hidden">
-              <span className="hero-editorial-line block">We design and engineer</span>
+              <span className="hero-editorial-line block">Coxvin engineers software,</span>
             </span>
             <span className="block overflow-hidden">
-              <span className="hero-editorial-line block">digital systems that finally</span>
+              <span className="hero-editorial-line block">AI and digital systems</span>
             </span>
             <span className="block overflow-hidden">
-              <span className="hero-editorial-line block">reflect what you&apos;ve built.</span>
+              <span className="hero-editorial-line block">that reflect your business.</span>
             </span>
 
             <span className="block h-[13.3px]" aria-hidden="true" />
@@ -182,9 +194,10 @@ export default function HeroSection() {
           <div className="overflow-hidden w-full h-full flex items-end justify-center">
             <Image
               src="/images/coxvin-wordmark-stone.png"
-              alt="COXVIN"
+              alt="Coxvin"
               width={1142}
               height={211}
+              sizes="100vw"
               priority
               className="hero-wordmark-reveal w-full h-full object-contain object-bottom select-none opacity-90"
             />

@@ -20,7 +20,7 @@ export default function CtaSection() {
   // Background Image Parallax: 0 -> -150px
   useGSAP(
     () => {
-      if (!sectionRef.current || !bgImageRef.current) return;
+      if (!sectionRef.current || !bgImageRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && needsRef.current) {
         const line = needsRef.current;
         gsap.to(line, {
@@ -114,7 +114,7 @@ export default function CtaSection() {
         >
           <Image
             src="/images/closing-cta/cta-bg-loom.webp"
-            alt="Coxvin System Engineering Loom Background"
+            alt=""
             fill
             sizes="100vw"
             priority={false}

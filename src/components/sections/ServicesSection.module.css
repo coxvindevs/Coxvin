@@ -20,6 +20,9 @@
 .previewLayer { position:absolute; inset:0; overflow:auto; scrollbar-width:none; }
 .previewLayer::-webkit-scrollbar { display:none; }
 .previewLayer[hidden] { display:none; }
+.mobileGallery { display:flex; align-items:center; height:100%; gap:16px; padding:16px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; }
+.mobileGallery li { flex:0 0 88%; min-width:0; scroll-snap-align:center; }
+.mobileGallery img { width:100%; height:auto; border-radius:4px; }
 .visual::before { content:''; position:absolute; z-index:-1; inset:-30px; background:url('/images/services/service-04-ai.jpg') center/cover; filter:grayscale(1) blur(28px); opacity:.35; pointer-events:none; }
 .serviceImage { object-fit: cover; opacity: 0; transition: opacity .4s; mix-blend-mode:screen; filter:grayscale(1); }
 .serviceImage[data-active='true'] { opacity: 1; }
@@ -47,7 +50,7 @@
   .tab { border-radius: 8px; padding: 18px 16px; }
   .tab::before, .tab::after { display: none; }
   .tabHeading { font-size: 23.5px; line-height: 25.85px; }
-  .visual { height:600px; min-height:0; }
+  .visual { height:500px; min-height:0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tab, .tab::before, .tab::after, .description, .serviceImage { transition: none; }

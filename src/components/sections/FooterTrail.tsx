@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
 import styles from './FooterTrail.module.css';
@@ -19,9 +19,17 @@ const images = [
 
 export default function FooterTrail({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const update = () => setEnabled(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   useEffect(() => {
     const host = root.current;
-    if (!host) return;
+    if (!host || !enabled) return;
     const media = gsap.matchMedia();
     media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const cards = Array.from(host.querySelectorAll<HTMLImageElement>('[data-trail-image]'));
@@ -57,7 +65,7 @@ export default function FooterTrail({ children }: { children: ReactNode }) {
       };
     });
     return () => media.revert();
-  }, []);
+  }, [enabled]);
 
   return <div ref={root} className={styles.root}>
     <div className={styles.details}>{children}</div>
@@ -66,7 +74,7 @@ export default function FooterTrail({ children }: { children: ReactNode }) {
       <p className={styles.staticPrompt}>A little unexpected.</p>
     </div>
     <div className={styles.trail} aria-hidden="true">
-      {images.map(src => <Image key={src} data-trail-image className={styles.image}
+      {enabled && images.map(src => <Image key={src} data-trail-image className={styles.image}
         src={`https://cdn.21st.dev/assets/mirror/${src}.png`} alt="" width={180} height={210} unoptimized />)}
     </div>
   </div>;

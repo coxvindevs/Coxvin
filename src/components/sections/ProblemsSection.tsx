@@ -41,6 +41,9 @@ const PARAGRAPH_1 =
 const PARAGRAPH_2 =
   "When the right systems fall into place, technology stops being overhead and becomes leverage.";
 
+const SECTION_DESCRIPTION =
+  'We build websites, business systems and AI automation for growing businesses.';
+
 export default function ProblemsSection() {
   const [activeStat, setActiveStat] = useState(0);
   const [rotationPaused, setRotationPaused] = useState(false);
@@ -212,13 +215,13 @@ export default function ProblemsSection() {
           <span
             key={cIdx}
             className="char-highlight inline-block"
-            style={{ opacity: 0.3 }}
+            style={{ opacity: 1 }}
           >
             {char}
           </span>
         ))}
         {wIdx < words.length - 1 && (
-          <span className="char-highlight inline-block" style={{ opacity: 0.3 }}>
+          <span className="char-highlight inline-block" style={{ opacity: 1 }}>
             &nbsp;
           </span>
         )}
@@ -249,7 +252,7 @@ export default function ProblemsSection() {
           <article className={`font-sans ${styles.stats}`} aria-label="Coxvin statistics">
             {STATS.map((stat, index) => (
               <div key={stat.number} aria-hidden={activeStat !== index}
-                className={`${styles.card} ${stat.number === '01' ? styles.inverted : ''} ${activeStat === index ? styles.active : ''}`}>
+                className={`${styles.card} ${stat.number === '04' ? styles.inverted : ''} ${activeStat === index ? styles.active : ''}`}>
                 {mediaMounted ? <video
                   className={styles.art}
                   src="https://assets.21st.dev/ascii-recipes/videos/user_3GfOHB2dxQI7kZ41USLqxbqthoO/e066e2fd-d43b-4508-a073-e4bd3c475074.mp4"
@@ -269,7 +272,7 @@ export default function ProblemsSection() {
                 </div>
               </div>
             ))}
-            <div className={`${styles.controls} ${STATS[activeStat].number === '01' ? styles.lightControls : ''}`}>
+            <div className={`${styles.controls} ${STATS[activeStat].number === '04' ? styles.lightControls : ''}`}>
               {STATS.map((stat, index) => (
                 <button key={stat.number} type="button" aria-label={`Show statistic ${stat.number}`}
                   aria-pressed={activeStat === index} onClick={() => setActiveStat(index)}>
@@ -287,14 +290,17 @@ export default function ProblemsSection() {
           <div
             className={styles.editorial}
           >
+            <p className={`mb-8 text-[17.5px] leading-relaxed text-neutral-300 ${styles.companyDescription}`}>
+              {SECTION_DESCRIPTION}
+            </p>
             {/* Scroll-Linked Editorial Heading (max width ≈ 659.4px) */}
             <h2
               ref={headingRef}
               className={`problems_home_heading font-sans font-bold text-foreground ${styles.heading}`}
             >
-              <div>{renderScrubText(PARAGRAPH_1)}</div>
-              <div className="h-6" aria-hidden="true" />
-              <div>{renderScrubText(PARAGRAPH_2)}</div>
+              <span className="block">{renderScrubText(PARAGRAPH_1)}</span>
+              <span className="block h-6" aria-hidden="true" />
+              <span className="block">{renderScrubText(PARAGRAPH_2)}</span>
             </h2>
 
             {/* IDENTITY ROW BENEATH STATEMENT */}
