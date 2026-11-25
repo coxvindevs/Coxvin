@@ -58,7 +58,7 @@ export default function CompanyTimeline() {
       .${styles.rail},.${styles.stem},.${styles.dot}{display:none}
     `}</style></noscript>
     <div ref={viewportRef} className={styles.viewport}>
-      <header className={styles.header}><span>THE PEOPLE BEHIND COXVIN</span><span>PAKISTAN / WORLDWIDE</span></header>
+      <header className={styles.header}><span>THE PEOPLE BEHIND COXVIN</span><span>WORKING WORLDWIDE</span></header>
       <div ref={trackRef} className={styles.track}>
         <div className={styles.intro}>
           <div className={styles.image}><Image src="/images/closing-cta/cta-bg-loom.webp" alt="Interconnected threads on an industrial loom" fill sizes="(max-width: 767px) 100vw, 300px" /></div>

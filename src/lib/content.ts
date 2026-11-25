@@ -18,7 +18,7 @@ export const faqs: Faq[] = [
   { question: 'Can you support us after launch?', answer: 'Yes. Depending on the engagement, support can include updates, bug fixes, monitoring and performance improvements. We agree the scope of ongoing involvement with you.' },
   { question: 'Which technologies do you use?', answer: 'The choice depends on your requirements, existing systems and who will maintain the result. We discuss the trade-offs before committing to a stack.' },
   { question: 'How will we stay in touch?', answer: 'Work is organized into clear stages with regular reviews and visible next steps. We agree communication channels and responsibilities at the start.' },
-  { question: 'Where are you based?', answer: 'Coxvin is based in Pakistan (UTC+5) and works with clients worldwide. We agree meeting times and review windows around our shared availability.' },
+  { question: 'Do you work with international clients?', answer: 'Yes. Coxvin works with clients worldwide. Meetings and review windows can be arranged around UK business hours and our shared availability.' },
 ];
 
 export type Service = { id: string; title: string; description: string };

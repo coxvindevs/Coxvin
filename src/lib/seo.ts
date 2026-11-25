@@ -35,7 +35,6 @@ const organizationSchema = {
     height: 466,
   },
   image: `${SITE_URL}${OG_IMAGE}`,
-  address: { '@type': 'PostalAddress', addressCountry: 'PK' },
   areaServed: 'Worldwide',
   sameAs,
   founder: founders.map(({ name, role }) => ({

@@ -53,7 +53,7 @@ export default function AboutProvider({ children }: { children: ReactNode }) {
           ].map((text,i)=><motion.p key={text} initial={{opacity:0,y:reduced?0:30,clipPath:'inset(0 0 100% 0)'}} animate={{opacity:1,y:0,clipPath:'inset(0 0 0% 0)'}} transition={{duration:reduced?0:0.8,delay:reduced?0:0.25+i*0.12}}>{text}</motion.p>)}
         </div>
         <motion.section {...reveal} className={styles.cover} aria-label="Coxvin approach">
-          <div className={styles.meta}><span>CX / COXVIN</span><span>BASED IN PAKISTAN / WORKING WORLDWIDE</span></div>
+          <div className={styles.meta}><span>CX / COXVIN</span><span>WORKING WORLDWIDE</span></div>
           <div className={styles.media}><Image src="/images/closing-cta/cta-bg-loom.webp" alt="Interwoven structural forms" fill sizes="(max-width: 720px) 100vw, 672px"/>{['listen','design','engineer','evolve'].map((word,i)=><motion.span key={word} initial={{opacity:0,y:reduced?0:40}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:reduced?0:0.9,delay:reduced?0:i*.1}}>{word}</motion.span>)}</div>
         </motion.section>
         <motion.section {...reveal} className={styles.row} aria-labelledby="about-founders"><h2 id="about-founders">Co-founders</h2><ul className={styles.founders}>{founders.map(({ name, role }) => <li key={name}><span>{name}</span><span className={styles.founderRole}>Co-founder &amp; {role}</span></li>)}</ul></motion.section>
