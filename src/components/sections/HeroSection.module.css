@@ -1,5 +1,31 @@
 .hero { height:100svh; min-height:0; }
-.wordmark { left:1.7%; right:1.7%; bottom:-4%; height:38%; }
-.wordmark img { object-fit:fill; filter:brightness(0.85); }
-@media(max-width:600px) { .hero { min-height:560px; } .wordmark { left:16px; right:16px; bottom:0; height:20%; } .wordmark img { object-fit:contain; } }
+.wordmark {
+  /* Keep the wordmark below the copy with room above the bottom edge. */
+  inset: max(51%, calc(32% + 142px)) 0 5%;
+  width: min(84%, 125svh, 1200px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) and (min-height: 500px) {
+  .wordmark { width: min(90%, 160svh); }
+}
+
+.wordmarkMetal {
+  mask: url('/images/coxvin-wordmark-stone.png') center bottom / contain no-repeat;
+  background: linear-gradient(155deg, #36373a, #232427 57%, #2e2f32);
+}
+
+@supports (backdrop-filter: grayscale(1)) {
+  .wordmarkMetal {
+    backdrop-filter: grayscale(1) brightness(2.5) contrast(1.8);
+    background: linear-gradient(
+      155deg,
+      rgb(58 59 62 / 56%),
+      rgb(38 39 42 / 56%) 57%,
+      rgb(49 50 54 / 56%)
+    );
+  }
+}
+
+@media(max-width:600px) { .hero { min-height:560px; } }
 @media(max-height:600px) { .copy { font-size:15px; line-height:17px; } }
