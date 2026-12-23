@@ -192,14 +192,10 @@ export default function HeroSection() {
           className={`absolute overflow-hidden flex items-end justify-center ${styles.wordmark}`}
         >
           <div className="overflow-hidden w-full h-full flex items-end justify-center">
-            <Image
-              src="/images/coxvin-wordmark-stone.png"
-              alt="Coxvin"
-              width={1142}
-              height={211}
-              sizes="100vw"
-              priority
-              className="hero-wordmark-reveal w-full h-full object-contain object-bottom select-none opacity-90"
+            <div
+              role="img"
+              aria-label="Coxvin"
+              className={`hero-wordmark-reveal w-full h-full ${styles.wordmarkMetal}`}
             />
           </div>
         </div>
